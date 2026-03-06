@@ -1,0 +1,120 @@
+<Page x:Class="ToolDrive.Views.Pages.ReportsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:vm="clr-namespace:ToolDrive.ViewModels"
+      xmlns:oxy="http://oxyplot.org/wpf"
+      Background="{StaticResource BgBrush}">
+
+    <Page.DataContext>
+        <vm:ReportsViewModel/>
+    </Page.DataContext>
+
+    <Grid Margin="32,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="ОТЧЁТЫ" Style="{StaticResource Heading}" Margin="0,0,0,16"/>
+
+        <ProgressBar Grid.Row="1" Style="{StaticResource AccentProgressBar}"
+                     Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}"
+                     Margin="0,0,0,8"/>
+
+        <TabControl Grid.Row="2" Style="{StaticResource DarkTabControl}">
+
+            <!-- Tab 1: Active Rentals -->
+            <TabItem Header="АКТИВНЫЕ АРЕНДЫ" Style="{StaticResource DarkTabItem}">
+                <DataGrid ItemsSource="{Binding ActiveRentals}"
+                          Style="{StaticResource DarkDataGrid}"
+                          ColumnHeaderStyle="{StaticResource DarkDataGridColumnHeader}"
+                          CellStyle="{StaticResource DarkDataGridCell}"
+                          RowStyle="{StaticResource DarkDataGridRow}"
+                          Margin="0,12,0,0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="КЛИЕНТ" Binding="{Binding Client.FullName}" Width="*"/>
+                        <DataGridTextColumn Header="ТЕХНИКА" Binding="{Binding Equipment.Name}" Width="*"/>
+                        <DataGridTextColumn Header="НАЧАЛО" Binding="{Binding StartDate, StringFormat=dd.MM.yyyy}" Width="100"/>
+                        <DataGridTextColumn Header="КОНЕЦ" Binding="{Binding EndDate, StringFormat=dd.MM.yyyy}" Width="100"/>
+                        <DataGridTextColumn Header="СТОИМОСТЬ" Binding="{Binding TotalCost, StringFormat={}{0:N2} ₽}" Width="130"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
+            <!-- Tab 2: Revenue -->
+            <TabItem Header="ВЫРУЧКА" Style="{StaticResource DarkTabItem}">
+                <Grid Margin="0,12,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,16">
+                        <TextBlock Text="С:" Foreground="{StaticResource SecondaryTextBrush}"
+                                   VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <DatePicker SelectedDate="{Binding RevenueFrom}" Style="{StaticResource DarkDatePicker}"
+                                    Width="140" Margin="0,0,16,0"/>
+                        <TextBlock Text="ПО:" Foreground="{StaticResource SecondaryTextBrush}"
+                                   VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <DatePicker SelectedDate="{Binding RevenueTo}" Style="{StaticResource DarkDatePicker}"
+                                    Width="140" Margin="0,0,16,0"/>
+                        <Button Content="РАССЧИТАТЬ" Style="{StaticResource AccentButton}"
+                                Command="{Binding CalcRevenueCommand}" Padding="16,8"/>
+                    </StackPanel>
+
+                    <Border Grid.Row="1" Background="{StaticResource SurfaceBrush}"
+                            CornerRadius="6" Padding="20,16" Margin="0,0,0,16">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="ИТОГО ВЫРУЧКА:" Foreground="{StaticResource SecondaryTextBrush}"
+                                       Style="{StaticResource SubHeading}" VerticalAlignment="Center"
+                                       Margin="0,0,12,0"/>
+                            <TextBlock Text="{Binding TotalRevenue, StringFormat={}{0:N2} ₽}"
+                                       Foreground="{StaticResource AccentBrush}" FontSize="24"
+                                       FontWeight="Bold" FontFamily="{StaticResource HeadingFont}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <oxy:PlotView Grid.Row="2" Model="{Binding RevenueChart}"
+                                  Background="Transparent" MinHeight="250"/>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab 3: Equipment Utilization -->
+            <TabItem Header="ЗАГРУЖЕННОСТЬ" Style="{StaticResource DarkTabItem}">
+                <DataGrid ItemsSource="{Binding Utilization}"
+                          Style="{StaticResource DarkDataGrid}"
+                          ColumnHeaderStyle="{StaticResource DarkDataGridColumnHeader}"
+                          CellStyle="{StaticResource DarkDataGridCell}"
+                          RowStyle="{StaticResource DarkDataGridRow}"
+                          Margin="0,12,0,0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ТЕХНИКА" Binding="{Binding Name}" Width="*"/>
+                        <DataGridTextColumn Header="КАТЕГОРИЯ" Binding="{Binding Category}" Width="180"/>
+                        <DataGridTextColumn Header="АРЕНД" Binding="{Binding RentalCount}" Width="80"/>
+                        <DataGridTextColumn Header="ДНЕЙ" Binding="{Binding TotalDays}" Width="80"/>
+                        <DataGridTextColumn Header="ВЫРУЧКА" Binding="{Binding TotalRevenue, StringFormat={}{0:N2} ₽}" Width="140"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
+            <!-- Tab 4: Top Clients -->
+            <TabItem Header="ТОП КЛИЕНТОВ" Style="{StaticResource DarkTabItem}">
+                <DataGrid ItemsSource="{Binding TopClients}"
+                          Style="{StaticResource DarkDataGrid}"
+                          ColumnHeaderStyle="{StaticResource DarkDataGridColumnHeader}"
+                          CellStyle="{StaticResource DarkDataGridCell}"
+                          RowStyle="{StaticResource DarkDataGridRow}"
+                          Margin="0,12,0,0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="КЛИЕНТ" Binding="{Binding FullName}" Width="*"/>
+                        <DataGridTextColumn Header="АРЕНД" Binding="{Binding RentalCount}" Width="100"/>
+                        <DataGridTextColumn Header="ОБЩАЯ СУММА" Binding="{Binding TotalSpent, StringFormat={}{0:N2} ₽}" Width="160"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Page>

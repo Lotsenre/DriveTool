@@ -1,0 +1,69 @@
+<Page x:Class="ToolDrive.Views.Pages.RentalsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:vm="clr-namespace:ToolDrive.ViewModels"
+      Background="{StaticResource BgBrush}">
+
+    <Page.DataContext>
+        <vm:RentalViewModel/>
+    </Page.DataContext>
+
+    <Grid Margin="32,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="АРЕНДА" Style="{StaticResource Heading}" Margin="0,0,0,20"/>
+
+        <!-- Filters -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,16">
+            <ComboBox ItemsSource="{Binding Statuses}" SelectedItem="{Binding SelectedStatus}"
+                      DisplayMemberPath="Name" Style="{StaticResource DarkComboBox}"
+                      Width="160" Margin="0,0,12,0"/>
+            <DatePicker SelectedDate="{Binding DateFrom}" Style="{StaticResource DarkDatePicker}"
+                        Width="140" Margin="0,0,8,0"/>
+            <TextBlock Text="—" Foreground="{StaticResource SecondaryTextBrush}"
+                       VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <DatePicker SelectedDate="{Binding DateTo}" Style="{StaticResource DarkDatePicker}"
+                        Width="140" Margin="0,0,12,0"/>
+            <Button Content="СБРОСИТЬ" Style="{StaticResource SurfaceButton}"
+                    Command="{Binding ClearFilterCommand}" Padding="12,8" FontSize="11"/>
+        </StackPanel>
+
+        <!-- Actions -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,12">
+            <Button Content="НОВАЯ АРЕНДА" Style="{StaticResource AccentButton}"
+                    Command="{Binding NewRentalCommand}" Margin="0,0,8,0" Padding="16,8"/>
+            <Button Content="ЗАВЕРШИТЬ" Style="{StaticResource SurfaceButton}"
+                    Command="{Binding CompleteCommand}" Margin="0,0,8,0" Padding="16,8"
+                    Visibility="{Binding CanComplete, Converter={StaticResource BoolToVis}}"/>
+            <Button Content="ОТМЕНИТЬ" Style="{StaticResource DangerButton}"
+                    Command="{Binding CancelRentalCommand}" Padding="16,8"
+                    Visibility="{Binding CanComplete, Converter={StaticResource BoolToVis}}"/>
+        </StackPanel>
+
+        <ProgressBar Grid.Row="3" Style="{StaticResource AccentProgressBar}"
+                     VerticalAlignment="Top"
+                     Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}"/>
+
+        <DataGrid Grid.Row="3" ItemsSource="{Binding Rentals}"
+                  SelectedItem="{Binding SelectedRental}"
+                  Style="{StaticResource DarkDataGrid}"
+                  ColumnHeaderStyle="{StaticResource DarkDataGridColumnHeader}"
+                  CellStyle="{StaticResource DarkDataGridCell}"
+                  RowStyle="{StaticResource DarkDataGridRow}"
+                  Margin="0,8,0,0">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="КЛИЕНТ" Binding="{Binding Client.FullName}" Width="*"/>
+                <DataGridTextColumn Header="ТЕХНИКА" Binding="{Binding Equipment.Name}" Width="*"/>
+                <DataGridTextColumn Header="НАЧАЛО" Binding="{Binding StartDate, StringFormat=dd.MM.yyyy}" Width="100"/>
+                <DataGridTextColumn Header="КОНЕЦ" Binding="{Binding EndDate, StringFormat=dd.MM.yyyy}" Width="100"/>
+                <DataGridTextColumn Header="СТОИМОСТЬ" Binding="{Binding TotalCost, StringFormat={}{0:N2} ₽}" Width="130"/>
+                <DataGridTextColumn Header="СТАТУС" Binding="{Binding Status.Name}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Page>

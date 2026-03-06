@@ -1,0 +1,220 @@
+<Window x:Class="ToolDrive.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:ToolDrive.ViewModels"
+        Title="ToolDrive" Width="1280" Height="780"
+        WindowStartupLocation="CenterScreen"
+        Style="{StaticResource DarkWindow}">
+
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ═══════ SIDEBAR ═══════ -->
+        <Border Grid.Column="0" Background="{StaticResource SidebarBrush}">
+            <DockPanel>
+                <!-- Logo top -->
+                <StackPanel DockPanel.Dock="Top" Margin="24,24,24,0">
+                    <Image Source="/Assets/logo.png" Height="36" Stretch="Uniform"
+                           HorizontalAlignment="Left"
+                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                    <Border Height="1" Background="{StaticResource BorderBrush}" Margin="0,20,0,0"/>
+                </StackPanel>
+
+                <!-- User info + logout bottom -->
+                <StackPanel DockPanel.Dock="Bottom" Margin="24,0,24,24">
+                    <Border Height="1" Background="{StaticResource BorderBrush}" Margin="0,0,0,16"/>
+                    <TextBlock Text="{Binding UserName}" Foreground="{StaticResource TextBrush}"
+                               FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{Binding UserRole}" Foreground="{StaticResource SecondaryTextBrush}"
+                               FontSize="11" Margin="0,2,0,12"/>
+                    <Button Content="СМЕНИТЬ ПАРОЛЬ" Style="{StaticResource SurfaceButton}"
+                            Command="{Binding ChangePasswordCommand}" HorizontalAlignment="Stretch"
+                            FontSize="11" Padding="0,8" Margin="0,0,0,6"/>
+                    <Button Content="ВЫЙТИ" Style="{StaticResource SurfaceButton}"
+                            Command="{Binding LogoutCommand}" HorizontalAlignment="Stretch"
+                            FontSize="11" Padding="0,8"/>
+                </StackPanel>
+
+                <!-- Navigation -->
+                <StackPanel Margin="12,20,12,0">
+                    <!-- ТЕХНИКА -->
+                    <Button Command="{Binding NavigateCommand}" CommandParameter="Equipment"
+                            Style="{StaticResource SurfaceButton}" HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Left" Margin="0,2" Padding="12,12"
+                            BorderThickness="0">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="bg" CornerRadius="6" Padding="12,12" Cursor="Hand"
+                                        Background="Transparent">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock x:Name="icon" Text="&#x1F527;" FontSize="16" VerticalAlignment="Center"
+                                                   Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,12,0"/>
+                                        <TextBlock x:Name="label" Text="ТЕХНИКА"
+                                                   FontFamily="{StaticResource HeadingFont}" FontWeight="Bold"
+                                                   FontSize="12" VerticalAlignment="Center"
+                                                   Foreground="{StaticResource SecondaryTextBrush}"/>
+                                    </StackPanel>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding CurrentPageName}" Value="Equipment">
+                                        <Setter TargetName="bg" Property="Background" Value="{StaticResource SurfaceBrush}"/>
+                                        <Setter TargetName="bg" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+                                        <Setter TargetName="bg" Property="BorderThickness" Value="3,0,0,0"/>
+                                        <Setter TargetName="icon" Property="Foreground" Value="{StaticResource AccentBrush}"/>
+                                        <Setter TargetName="label" Property="Foreground" Value="{StaticResource AccentBrush}"/>
+                                    </DataTrigger>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="bg" Property="Background" Value="{StaticResource HoverBrush}"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                    <!-- КЛИЕНТЫ -->
+                    <Button Command="{Binding NavigateCommand}" CommandParameter="Clients"
+                            Margin="0,2">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="bg" CornerRadius="6" Padding="12,12" Cursor="Hand"
+                                        Background="Transparent">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock x:Name="icon" Text="&#x1F465;" FontSize="16" VerticalAlignment="Center"
+                                                   Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,12,0"/>
+                                        <TextBlock x:Name="label" Text="КЛИЕНТЫ"
+                                                   FontFamily="{StaticResource HeadingFont}" FontWeight="Bold"
+                                                   FontSize="12" VerticalAlignment="Center"
+                                                   Foreground="{StaticResource SecondaryTextBrush}"/>
+                                    </StackPanel>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding CurrentPageName}" Value="Clients">
+                                        <Setter TargetName="bg" Property="Background" Value="{StaticResource SurfaceBrush}"/>
+                                        <Setter TargetName="bg" Property="BorderThickness" Value="3,0,0,0"/>
+                                        <Setter TargetName="bg" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+                                        <Setter TargetName="icon" Property="Foreground" Value="{StaticResource AccentBrush}"/>
+                                        <Setter TargetName="label" Property="Foreground" Value="{StaticResource AccentBrush}"/>
+                                    </DataTrigger>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="bg" Property="Background" Value="{StaticResource HoverBrush}"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                    <!-- АРЕНДА -->
+                    <Button Command="{Binding NavigateCommand}" CommandParameter="Rentals"
+                            Margin="0,2">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="bg" CornerRadius="6" Padding="12,12" Cursor="Hand"
+                                        Background="Transparent">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock x:Name="icon" Text="&#x1F4C4;" FontSize="16" VerticalAlignment="Center"
+                                                   Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,12,0"/>
+                                        <TextBlock x:Name="label" Text="АРЕНДА"
+                                                   FontFamily="{StaticResource HeadingFont}" FontWeight="Bold"
+                                                   FontSize="12" VerticalAlignment="Center"
+                                                   Foreground="{StaticResource SecondaryTextBrush}"/>
+                                    </StackPanel>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding CurrentPageName}" Value="Rentals">
+                                        <Setter TargetName="bg" Property="Background" Value="{StaticResource SurfaceBrush}"/>
+                                        <Setter TargetName="bg" Property="BorderThickness" Value="3,0,0,0"/>
+                                        <Setter TargetName="bg" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+                                        <Setter TargetName="icon" Property="Foreground" Value="{StaticResource AccentBrush}"/>
+                                        <Setter TargetName="label" Property="Foreground" Value="{StaticResource AccentBrush}"/>
+                                    </DataTrigger>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="bg" Property="Background" Value="{StaticResource HoverBrush}"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                    <!-- ОТЧЁТЫ (Admin, Manager) -->
+                    <Button Command="{Binding NavigateCommand}" CommandParameter="Reports"
+                            Margin="0,2"
+                            Visibility="{Binding ShowReports, Converter={StaticResource BoolToVis}}">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="bg" CornerRadius="6" Padding="12,12" Cursor="Hand"
+                                        Background="Transparent">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock x:Name="icon" Text="&#x1F4CA;" FontSize="16" VerticalAlignment="Center"
+                                                   Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,12,0"/>
+                                        <TextBlock x:Name="label" Text="ОТЧЁТЫ"
+                                                   FontFamily="{StaticResource HeadingFont}" FontWeight="Bold"
+                                                   FontSize="12" VerticalAlignment="Center"
+                                                   Foreground="{StaticResource SecondaryTextBrush}"/>
+                                    </StackPanel>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding CurrentPageName}" Value="Reports">
+                                        <Setter TargetName="bg" Property="Background" Value="{StaticResource SurfaceBrush}"/>
+                                        <Setter TargetName="bg" Property="BorderThickness" Value="3,0,0,0"/>
+                                        <Setter TargetName="bg" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+                                        <Setter TargetName="icon" Property="Foreground" Value="{StaticResource AccentBrush}"/>
+                                        <Setter TargetName="label" Property="Foreground" Value="{StaticResource AccentBrush}"/>
+                                    </DataTrigger>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="bg" Property="Background" Value="{StaticResource HoverBrush}"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                    <!-- ПОЛЬЗОВАТЕЛИ (Admin only) -->
+                    <Button Command="{Binding NavigateCommand}" CommandParameter="Users"
+                            Margin="0,2"
+                            Visibility="{Binding ShowUsers, Converter={StaticResource BoolToVis}}">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="bg" CornerRadius="6" Padding="12,12" Cursor="Hand"
+                                        Background="Transparent">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock x:Name="icon" Text="&#x1F6E1;" FontSize="16" VerticalAlignment="Center"
+                                                   Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,12,0"/>
+                                        <TextBlock x:Name="label" Text="ПОЛЬЗОВАТЕЛИ"
+                                                   FontFamily="{StaticResource HeadingFont}" FontWeight="Bold"
+                                                   FontSize="12" VerticalAlignment="Center"
+                                                   Foreground="{StaticResource SecondaryTextBrush}"/>
+                                    </StackPanel>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding CurrentPageName}" Value="Users">
+                                        <Setter TargetName="bg" Property="Background" Value="{StaticResource SurfaceBrush}"/>
+                                        <Setter TargetName="bg" Property="BorderThickness" Value="3,0,0,0"/>
+                                        <Setter TargetName="bg" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+                                        <Setter TargetName="icon" Property="Foreground" Value="{StaticResource AccentBrush}"/>
+                                        <Setter TargetName="label" Property="Foreground" Value="{StaticResource AccentBrush}"/>
+                                    </DataTrigger>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="bg" Property="Background" Value="{StaticResource HoverBrush}"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- ═══════ CONTENT ═══════ -->
+        <Border Grid.Column="1" Background="{StaticResource BgBrush}">
+            <Frame Content="{Binding CurrentPage}" NavigationUIVisibility="Hidden"/>
+        </Border>
+    </Grid>
+</Window>

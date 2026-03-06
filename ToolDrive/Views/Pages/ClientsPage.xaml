@@ -1,0 +1,60 @@
+<Page x:Class="ToolDrive.Views.Pages.ClientsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:vm="clr-namespace:ToolDrive.ViewModels"
+      Background="{StaticResource BgBrush}">
+
+    <Page.DataContext>
+        <vm:ClientViewModel/>
+    </Page.DataContext>
+
+    <Grid Margin="32,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="КЛИЕНТЫ" Style="{StaticResource Heading}" Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,16">
+            <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                     Style="{StaticResource DarkTextBox}" Width="350"
+                     Tag="Поиск по имени, телефону, компании..."/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,12">
+            <Button Content="ДОБАВИТЬ" Style="{StaticResource AccentButton}"
+                    Command="{Binding AddCommand}" Margin="0,0,8,0" Padding="16,8"
+                    Visibility="{Binding CanAddEdit, Converter={StaticResource BoolToVis}}"/>
+            <Button Content="РЕДАКТИРОВАТЬ" Style="{StaticResource SurfaceButton}"
+                    Command="{Binding EditCommand}" Margin="0,0,8,0" Padding="16,8"
+                    Visibility="{Binding CanAddEdit, Converter={StaticResource BoolToVis}}"/>
+            <Button Content="УДАЛИТЬ" Style="{StaticResource DangerButton}"
+                    Command="{Binding DeleteCommand}" Padding="16,8"
+                    Visibility="{Binding CanDelete, Converter={StaticResource BoolToVis}}"/>
+        </StackPanel>
+
+        <ProgressBar Grid.Row="3" Style="{StaticResource AccentProgressBar}"
+                     VerticalAlignment="Top"
+                     Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}"/>
+
+        <DataGrid Grid.Row="3" ItemsSource="{Binding Clients}"
+                  SelectedItem="{Binding SelectedClient}"
+                  Style="{StaticResource DarkDataGrid}"
+                  ColumnHeaderStyle="{StaticResource DarkDataGridColumnHeader}"
+                  CellStyle="{StaticResource DarkDataGridCell}"
+                  RowStyle="{StaticResource DarkDataGridRow}"
+                  Margin="0,8,0,0">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ИМЯ / КОМПАНИЯ" Binding="{Binding FullName}" Width="*"/>
+                <DataGridTextColumn Header="ТИП" Binding="{Binding ClientType}" Width="100"/>
+                <DataGridTextColumn Header="ТЕЛЕФОН" Binding="{Binding Phone}" Width="160"/>
+                <DataGridTextColumn Header="EMAIL" Binding="{Binding Email}" Width="200"/>
+                <DataGridTextColumn Header="ПАСПОРТ" Binding="{Binding PassportData}" Width="140"/>
+                <DataGridTextColumn Header="КОМПАНИЯ" Binding="{Binding CompanyName}" Width="180"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Page>
